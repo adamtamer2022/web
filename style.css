@@ -1,0 +1,232 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    background-color: #f4f7f6; /* لون خلفية رمادي فاتح جداً */
+    color: #333;
+}
+
+.dashboard-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* 1. الشريط الجانبي (للفورم والاقتراحات) */
+.dashboard-sidebar {
+    width: 340px;
+    flex-shrink: 0;
+    background-color: #ffffff;
+    border-left: 1px solid #e0e0e0; /* خط فاصل لليمين في RTL */
+    padding: 1.5rem;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto; /* للسماح بالاسكرول لو الفورم طويل */
+}
+
+.dashboard-sidebar .card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    background-color: #fff;
+}
+
+.dashboard-sidebar .card-header {
+    background-color: transparent;
+    border-bottom: 1px solid #f0f0f0;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #0d6efd;
+}
+
+
+/* 2. المحتوى الرئيسي (الداشبورد) */
+.dashboard-content {
+    flex-grow: 1;
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+.dashboard-header {
+    margin-bottom: 2rem;
+}
+
+.dashboard-header h1 {
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+/* 3. كروت الإحصائيات (الجديدة) */
+.stats-row {
+    margin-bottom: 1.5rem;
+}
+
+.stat-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.stat-card .icon {
+    font-size: 1.5rem;
+    padding: 12px;
+    border-radius: 50%;
+    margin-left: 1rem;
+    color: #fff;
+}
+
+.stat-card .stat-value {
+    font-size: 2.25rem;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+.stat-card .stat-title {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-bottom: 0;
+}
+
+
+/* 4. كارت القائمة الرئيسي (التابات والجدول) */
+.list-card {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: none;
+    overflow: hidden; /* لإخفاء زوايا الجدول */
+}
+
+.list-card .nav-tabs {
+    padding: 1rem 1rem 0 1rem;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.list-card .nav-tabs .nav-link {
+    font-weight: 700;
+    color: #6c757d;
+}
+
+.list-card .nav-tabs .nav-link.active {
+    color: #0d6efd;
+    background-color: #f4f7f6;
+    border-color: #dee2e6 #dee2e6 #f4f7f6;
+}
+
+.list-card .tab-content {
+    padding: 0.5rem;
+}
+
+/* 5. الجدول (الشكل الجديد للاشتراكات) */
+.table.subscriptions-table {
+    border-collapse: separate;
+    border-spacing: 0 8px; /* مسافات بين الصفوف */
+}
+
+.table.subscriptions-table tr {
+    transition: all 0.2s ease;
+}
+
+.table.subscriptions-table th {
+    border: none !important;
+    color: #6c757d;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+.table.subscriptions-table td {
+    background: #fdfdfd;
+    border: none !important;
+    vertical-align: middle !important;
+    padding: 1rem;
+}
+
+.table.subscriptions-table tr:hover td {
+    background: #f8f9fa;
+}
+
+/* تنسيق أول وآخر خلية في الجدول */
+.table.subscriptions-table td:first-child {
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+.table.subscriptions-table td:last-child {
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+
+.table .sub-name h5 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0;
+    color: #34495e;
+}
+.table .sub-name small {
+    font-size: 0.9rem;
+    color: #7f8c8d;
+}
+
+.table .sub-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 1px solid #eee;
+}
+
+.table .sub-cost {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #27ae60;
+}
+
+.table .action-dropdown .dropdown-toggle {
+    background: transparent;
+    border: none;
+    color: #34495e;
+}
+.table .action-dropdown .dropdown-toggle::after {
+    display: none; /* إخفاء السهم */
+}
+
+.table .action-dropdown .dropdown-menu {
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border: none;
+}
+
+/* 6. تنسيق الصفحات الداخلية (تعديل - ملاحظات - تليجرام) */
+.inner-page-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.inner-page-header {
+    background-color: #0d6efd;
+    color: #fff;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    padding: 1.5rem;
+}
+
+.inner-page-header h4 {
+    margin-bottom: 0;
+}
+/* ============================================= */
+/* ( إضافة 1: ستايل النجوم في صفحة الإحصائيات ) */
+/* ============================================= */
+.star-rating-display .bi-star-fill,
+.star-rating-display .bi-star-half {
+    color: #ffc107; /* أصفر ذهبي */
+}
+.star-rating-display .bi-star {
+    color: #e0e0e0; /* رمادي باهت للنجوم الفارغة */
+}
